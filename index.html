@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Break BD &#8212; Scorekeeper for Call Break Card Games</title>
+<meta name="description" content="Offline bilingual Call Break scorekeeper: bids, tricks, and totals for 4 players over 5 rounds, with game history and stats.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Call Break BD</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+    <button id="lang-btn" type="button" class="lang-btn">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <button id="tab-play" type="button" class="tab-btn active" data-i18n="tabPlay">Play</button>
+    <button id="tab-history" type="button" class="tab-btn" data-i18n="tabHistory">History</button>
+    <button id="tab-rules" type="button" class="tab-btn" data-i18n="tabRules">Rules</button>
+    <button id="tab-data" type="button" class="tab-btn" data-i18n="tabData">My Data</button>
+  </nav>
+
+  <section id="panel-play">
+    <div class="card-box">
+      <h2 data-i18n="playersTitle">Players</h2>
+      <p class="hint" data-i18n="playersHint"></p>
+      <div id="player-inputs" class="player-inputs"></div>
+      <p id="players-error" class="error"></p>
+      <button id="save-names-btn" type="button" class="btn small">Save names</button>
+    </div>
+
+    <div id="round-form" class="card-box">
+      <h2 id="round-heading">Round 1 of 5</h2>
+      <div id="round-rows"></div>
+      <p id="tricks-sum" class="sum"></p>
+      <p id="round-error" class="error"></p>
+      <button id="save-round-btn" type="button" class="btn" data-i18n="saveRound">Save round</button>
+      <button id="cancel-edit-btn" type="button" class="btn ghost" style="display:none" data-i18n="cancelEdit">Cancel edit</button>
+    </div>
+
+    <div id="finish-card" class="card-box finish" style="display:none">
+      <h2 data-i18n="finishTitle">Game complete!</h2>
+      <p id="winner-text" class="winner"></p>
+      <button id="save-game-btn" type="button" class="btn" data-i18n="saveGame">Save game to history</button>
+      <button id="new-game-btn" type="button" class="btn ghost" data-i18n="newGame">Start a new game</button>
+    </div>
+
+    <div id="totals-card" class="card-box" style="display:none">
+      <h2 data-i18n="leaderTitle">Leaderboard</h2>
+      <table class="mini-table">
+        <tbody id="totals-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card-box">
+      <h2 data-i18n="roundsTitle">Saved rounds</h2>
+      <p id="no-rounds" class="empty" data-i18n="noRounds">No rounds saved yet. Enter bids and tricks for round 1 above.</p>
+      <div id="rounds-list"></div>
+    </div>
+  </section>
+
+  <section id="panel-history" style="display:none">
+    <div id="stats-card" class="card-box" style="display:none">
+      <h2 data-i18n="statsTitle">All-time stats</h2>
+      <table class="mini-table">
+        <thead><tr><th data-i18n="playersTitle">Players</th><th data-i18n="statsGames">Games</th><th data-i18n="statsWins">Wins</th><th data-i18n="statsBest">Best total</th></tr></thead>
+        <tbody id="stats-body"></tbody>
+      </table>
+    </div>
+    <div class="card-box">
+      <h2 data-i18n="historyTitle">Finished games</h2>
+      <p id="no-history" class="empty" data-i18n="noHistory">No finished games yet. Play 5 rounds, then save the game here.</p>
+      <div id="history-list"></div>
+    </div>
+  </section>
+
+  <section id="panel-rules" style="display:none">
+    <div class="card-box">
+      <h2 data-i18n="rulesTitle">How to play Call Break</h2>
+      <p class="hint" data-i18n="rulesIntro"></p>
+      <div id="rules-list"></div>
+    </div>
+  </section>
+
+  <section id="panel-data" style="display:none">
+    <div class="card-box">
+      <h2 data-i18n="dataTitle">Your saved data</h2>
+      <p><span data-i18n="dataGames">Finished games saved</span>: <strong id="data-games-count">0</strong></p>
+      <hr>
+      <button id="export-btn" type="button" class="btn" data-i18n="exportBtn">Export my data (JSON)</button>
+      <p id="export-msg" class="msg"></p>
+      <textarea id="export-box" rows="4" readonly style="display:none"></textarea>
+      <hr>
+      <label for="import-text" data-i18n="importBtn">Import data</label>
+      <textarea id="import-text" rows="4"></textarea>
+      <button id="import-btn" type="button" class="btn" data-i18n="importBtn">Import data</button>
+      <p id="import-msg" class="msg"></p>
+      <hr>
+      <h3 data-i18n="eraseTitle">Erase everything</h3>
+      <p data-i18n="eraseHint">Type DELETE to erase players, history, and the current game.</p>
+      <input id="erase-input" type="text" autocomplete="off" placeholder="DELETE">
+      <button id="erase-btn" type="button" class="btn danger" data-i18n="eraseBtn">Erase all</button>
+      <p id="erase-msg" class="msg"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footerNote">Call Break scoring: meet your bid to score it (+0.1 per extra trick); miss it to lose it. Scores are kept to one decimal place.</p>
+  <p data-i18n="footerOffline">Fully offline. No account, no network requests. Your games stay on this device.</p>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
