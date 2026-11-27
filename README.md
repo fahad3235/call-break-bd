@@ -66,4 +66,4 @@ Static site — copy the project to any static host, or enable GitHub Pages (mai
 
 ## Status
 
-Factory run #463 (15:00 slot, 2026-11-27). Built, tested (63/63 unit + 57/57 smoke @1280 + 57/57 @390), pushed to a public GitHub repo; GitHub Pages enabled (main branch, root).
+Factory run #465 (15:00 slot, 2026-11-27). Built, tested (63/63 unit + 57/57 smoke @1280 + 57/57 @390), pushed to a public GitHub repo; GitHub Pages enabled (main branch, root).
